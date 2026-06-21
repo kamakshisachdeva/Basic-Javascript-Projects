@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javascript lecture</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div>
+  <h1>Number Counter</h1>
+  <label id="count">0</label><br>
+  <div id="btn-container">
+  <button id="dec-button" class="button1">Decrease</button>
+  <button id="reset-button"  class="button1">Reset</button>
+  <button id="inc-button" class="button1">Increase</button>
+  </div>
+  </div>
+
+  <br>
+  <br>
+
+  <h1>Random Number Generator</h1>
+  <div id="random-num-conatiner">
+    <button id="roll-button" class="button2">Roll</button><br>
+    <label id="num-label-1"></label><br>
+    <label id="num-label-2"></label>
+    <p id="roll-result"></p>
+  </div>
+
+  
+  <br>
+  <br>
+
+  <h1>Subscription payment program</h1>
+  <h5>that dertermines the checked state of an HTML checkbox or radio button</h5>
+  <div id="checkbox-conatiner">
+    <input type="checkbox" id="sub-button">
+    <label for="sub-button">subscribe</label><br><br>
+    <!--using for attribute chicking on the label name also selcects the btn-->
+    <input type="radio" id="radio-button-visa" name="card">
+    <label for="radio-button-visa">visa</label><br>
+    <input type="radio" id="radio-button-master-card" name="card">
+    <label for="radio-button-master-card">mastercard</label><br>
+    <input type="radio" id="radio-button-paypal" name="card">
+    <label for="radio-button-paypal">paypal</label><br><br>
+    <!--name attribute is same for all input hence only one of the radio button can be selected-->
+    <button type="submit" id="submit-button">submit</button>
+    <p id="sub-result"></p>
+    <p id="pay-result"></p>
+  </div>
+
+  
+  <br>
+  <br>
+
+    
+  <h1>Number Guessing Game</h1>
+  <form id="number-enter-form">
+    <h3 style="margin-bottom: 2px;">Guess a number between 1 - 100</h3>
+    <h3 style="margin-top: 10px; margin-bottom: 6px;">Enter your number</h3>
+    <input id="guess-number-input" autocomplete="off"><br>
+    <button id="guess-submit-button" onclick="compareAnswer();" type="button">Submit</button>
+  </form>
+  
+  <br>
+  <br>
+
+  <h1>Temperature Conversion</h1>
+  <form id="temperature-data">
+    <h1 id="h1-in-temp">Temperature conversion:</h1>
+    <input type="number" id="text-box" value="0"><br>
+
+    <input type="radio" id="to-F" name="unit">
+    <label for="to-F" class="tempLabel">Celsius ➡️ Fahrenheit</label><br>
+
+    <input type="radio" id="to-C" name="unit">
+    <label for="to-C" class="tempLabel">Fahrenheit ➡️ Celsius</label><br>
+    
+    <button type="button" id="temp-submit" onclick="convertTemp();">Submit</button>
+    <p id="temp-result">Select a unit</p>
+  </form>
+  
+  
+  <br>
+  <br>
+
+  <h1>Dice Roller</h1>
+  <div id="dice-roller-container">
+    <h1 id="roll-dice-heading">Dice Roller</h1>
+    <label># of Dice</label>
+    <input id="roll-input" type="number" value="1" min="1" max="6">
+    <button id="roll-button" onclick="rollDice();">Roll Dice</button>
+    <div id="dice-roll-result"></div>
+    <div id="dice-images"></div>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Random Password generator</h1>
+  <div>
+    <div style="margin-bottom: 16px;">
+      <label for="password-length-input" class="password-length-label">Enter required Length of Password</label>
+      <input type="number" min="1" value="1"  id="password-length-input">
+    </div>
+
+    <p class="password-format-select">Select your preferred password format</p>
+
+    <div class="password-preference-container">
+      <input type="checkbox" id="input-box-1" class="password-preference-input">
+      <label for="input-box-1" class="password-preference-label">include Uppercase alphabets (A, B, C, D..)</label>
+    </div>
+
+    <div class="password-preference-container">
+      <input type="checkbox" id="input-box-2" class="password-preference-input">
+      <label for="input-box-2" class="password-preference-label">include Lowercase alphabets (a, b,c, d..)</label>
+    </div>
+
+    <div class="password-preference-container">
+      <input type="checkbox" id="input-box-3" class="password-preference-input">
+      <label for="input-box-3" class="password-preference-label">include Numbers (0-9)</label>
+    </div>
+    
+    <div class="password-preference-container">
+      <input type="checkbox" id="input-box-4" class="password-preference-input">
+      <label for="input-box-4"  class="password-preference-label">include Symbols (!, @, #, $, &, *, _)</label>
+    </div>
+    <button type="button" id="password-preference-submit">Submit</button>
+    <p id="generated-password"></p>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Digital Clock</h1>
+  <div id ="clock-container">
+    <div id="clock">00:00:00</div>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Stop Watch</h1>
+  <div id="stopwatch-container" >
+    <h1 id="stopwatch-heading" >Stopwatch</h1>
+    <div id="stopwatch-timer-container">
+    <div id="display-timer">
+      00:00:00:00
+    </div>
+    <div id="timer-controls" >
+      <button id="startBtn" onclick="start();">Start</button>
+      <button id="stopBtn" onclick="stop();">Stop</button>
+      <button id="resetBtn" onclick="reset();">Reset</button>
+    </div>
+    </div>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Calculator</h1>
+  <div id="calculator-project-cointainer">
+    <div id="calculator-container">
+      <input id="display-number" readonly>
+      <div id="calculator-keys">
+        <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button onclick="appendToDisplay('-')" class="operator-btn">-</button>
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button onclick="appendToDisplay('*')" class="operator-btn">*</button>
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button onclick="appendToDisplay('/')" class="operator-btn">/</button>
+        <button onclick="appendToDisplay('0')">0</button>
+        <button onclick="appendToDisplay('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="clearDisplay()"class="operator-btn"> C</button>
+      </div>
+    </div>
+  </div>
+   
+  
+  <br>
+  <br>
+
+  <h1>Event listner (emoji box)</h1>
+  <div>
+  <div id="click-me-container" class="clickMeBox">
+    Click Me 😃
+  </div>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Event listner [key] movement (motion box)</h1>
+  <div style="margin: 0; height: 500px;">
+  <div id="event-keys-container">
+    😃
+  </div>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Show image</h1>
+  <div>
+    <img src="images/showimage.jpg" width=" 390px" id="card-img" style= "font-size: 1.7rem;">
+    <br>
+    <button id="img-btn">Hide</button>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Rock - Paper - Scissors game</h1>
+  <div id="rock-paper-scissors-container">
+
+  <h1 id="rock-paper-scissors-heading">Rock - Paper - Scissors </h1>
+
+  <div class="choices-btn-container">
+  <button onclick="playGame('rock')">👊</button>
+  <button onclick="playGame('paper')">🤚</button>
+  <button onclick="playGame('scissors')">✌️</button>
+  </div>
+
+  <div id="player-display-container">PLAYER:</div>
+  <div id="computer-display-container">COMPUTER:</div>
+  <div id="result-display-container"></div>
+
+  <div class="score-container">Player Score:
+    <span id="player-score-display">0</span>
+  </div>
+
+  <div class="score-container">Computer Score:
+    <span id="computer-score-display">0</span>
+  </div>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Image Slider</h1>
+  <div class="image-slider-conatiner">
+    <div class="image-slides">
+      <img class="slide" src="images/album-image-3.jpg" alt="Image #1">
+      <img class="slide" src="images/album-image-2.jpg" alt="Image #2">
+      <img class="slide" src="images/album-image-1.jpg" alt="Image #3">
+    </div>
+    <button class="prev-btn" onclick="prevSlide();">&#10094</button> <!--unicorn arrows-->
+    <button class="next-btn" onclick="nextSlide();">&#10095</button>
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Search Pokemon Images</h1>
+  <div>
+    <input type="text" id="pokemon-name" placeholder="Enter Pokemon name">
+    <button onclick="fetchData();">Fetch Pokemon</button><br>
+    <img src="" alt="Pokemon character" id="pokemon-character" style="display: none;">
+  </div>
+  
+  
+  <br>
+  <br>
+
+  <h1>Weather App</h1>
+  <div class="weather-app-container">
+    <form class="weather-form">
+      <input type="text" class="city-input" placeholder="Enter city">
+
+      <button type="submit">Get Weather</button>
+    </form>
+    <div class="weather-card" style="display: none;">
+    </div>
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>

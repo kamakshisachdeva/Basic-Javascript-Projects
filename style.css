@@ -1,0 +1,647 @@
+/* ===================Number Counter=============================== */
+h1{
+  color: purple;
+}
+
+h5{
+  color: purple;
+  margin-top: 0px;
+}
+
+#count{
+  display:block;
+  text-align: center;
+  font-size: 10em;
+  font-family: Helvetica;
+}
+
+#btn-container{
+  text-align: center;
+}
+
+.button1{
+  padding: 10px 20px;
+  font-size: 1.5em;
+  color: white;
+  background-color: rgb(141, 221, 255);
+  border-radius: 5px;
+  cursor: pointer;
+  transition:background-color  0.25s,
+             cursor 0.25s;
+}
+
+.button1:hover{
+  background-color: rgb(56, 103, 141);
+}
+/* ===================Random Number Generator=============================== */
+#random-num-conatiner{
+  font-family: Verdana;
+  text-align: center;
+}
+
+#roll-button{
+  font-size: 3em;
+  padding: 5px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#roll-button:hover{
+  background-color: rgb(189, 187, 187);
+}
+
+#num-label-1,
+#num-label-2{
+  font-size: 3em;
+  color: rgb(252, 100, 255);
+}
+
+.dice-color{
+  color: black;
+  display: inline;
+}
+
+#roll-result{
+  color: rgb(2, 2, 189);
+}
+/* ====================Subscription payment btn============================== */
+#checkbox-conatiner{
+  font-family: Verdana;
+  font-size: 1.25em;
+}
+
+#submit-button{
+  font-size: 1em;
+}
+/* ==================Number guessing game========================== */
+#number-enter-form{
+  font-family: arial, sans-serif;
+  padding: 20px;
+  margin: auto;
+  background-color: hsla(60, 98%, 58%, 0.867);
+  text-align: center;
+  max-width: 350px;
+  border: 10px solid lightskyblue;
+  border-radius: 20px;
+}
+
+#guess-number-input{
+  width: 50%;
+  text-align: center;
+  font-size: 2em;
+  border: 2px solid rgba(0, 0, 0, 0.090);
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+#guess-submit-button{
+  background-color: aliceblue;
+  border: 1px solid black;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+#guess-submit-button:hover{
+  background-color: rgba(231, 237, 242, 0.873);
+}
+
+
+/* ===================TEMPERATURE CONVERTER=============================== */
+
+#temperature-data{
+  font-family: Arial, sans-serif;
+  background-color: rgb(245, 245, 245);
+  padding: 25px;
+  text-align: center;
+  max-width: 350px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.14);
+}
+
+#h1-in-temp{
+  color: hsl(223, 100%, 64%);
+}
+
+#text-box{
+  width: 50%;
+  text-align: center;
+  font-size: 2em;
+  border: 2px solid rgba(0, 0, 0, 0.096);
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.tempLabel{
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+#temp-submit{
+  margin-top: 20px;
+  background-color: rgb(255, 68, 68);
+  color: white;
+  font-size: 1.5em;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#temp-submit:hover{
+  background-color: rgb(248, 52, 52);
+  box-shadow: 0.5px 0.5px 8px rgba(128, 128, 128, 0.466);
+}
+
+#temp-result{
+  font-size:1.75em;
+  font-weight: bold;
+}
+
+/* ==========DICE ROLLER========================== */
+
+#dice-roller-container{
+  font-family: Arial, sans-serif;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 100px;
+}
+
+#roll-dice-heading{
+  color: black;
+}
+
+#roll-button{
+  font-size: 1.5rem;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: none;
+  background-color: rgb(67, 193, 228);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#roll-button:hover{
+  background-color: rgba(67, 193, 228, 0.86);
+}
+
+#roll-button:active{
+  background-color: rgba(67, 193, 228, 0.695);
+}
+
+#roll-input{
+  font-size: 2rem;
+  width: 150px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ============PASSWORD GENERATOR========================== */
+
+.password-preference-container{
+  margin-bottom: 24px; 
+}
+
+.password-preference-label{
+  border: 0.5px solid;
+  border-radius: 5px;
+  margin-top: 3px;
+  padding-top:6px;
+  padding-bottom: 6px;
+  padding-left: 10px;
+  padding-right: 10px; 
+  font-size: 1.5em;
+  width: 200px;
+  background-color: rgb(150, 206, 239);
+}
+
+.password-preference-input{
+  accent-color: #9c25eb;
+  transform: scale(1);
+  width: 20px;
+  height: 20px;
+}
+
+.password-format-select{
+  font-family: Verdana;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+#password-length-input{
+  font-size: 1.25rem;
+  width: 100px;
+  text-align: center;
+}
+
+.password-length-label{
+  font-size: 1.5em;
+}
+
+#password-preference-submit{
+  background-color: yellow;
+  font-size: 1em;
+  border-radius: 5px;
+  padding: 10px;
+  border: 1px solid;
+  border-color: rgba(255, 213, 0, 0.599);
+  cursor: pointer;
+}
+
+#password-preference-submit:hover{
+  background-color: rgb(240, 240, 9);
+}
+
+#password-preference-submit:active{
+  background-color: rgba(240, 240, 9, 0.856);
+}
+
+#generated-password{
+    font-size: 22px;
+    font-weight: medium;
+    color: rgb(107, 145, 10);
+}
+/* =======DIGITAL CLOCK======================= */
+#clock-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid;
+  background-image: url("images/clockimg.jpg");
+  background-size: cover;
+  /* background-blend-mode: lighten;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat; */
+  width: 100%;
+  height: 700px;
+}
+
+#clock{
+  font-family: monospace;
+  font-size: 5.7rem;
+  font-weight: bold;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  background-color: hsla(0, 0%, 100%, 0.1);
+  width: 700px;
+  color: white; 
+}
+
+/* ============STOP WATCH================== */
+
+#stopwatch-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: hsl(0, 0%, 90%);
+}
+
+#stopwatch-heading{
+  font-size: 4rem;
+  font-family: "Arial", sans-serif;
+  color: hsl(0, 0%, 25%);
+}
+
+#stopwatch-timer-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  border: 5px solid;
+  border-radius: 50px;
+  background-color: white;
+}
+
+#display-timer{
+  font-size: 5rem;
+  font-family: monospace;
+  font-weight: bold;
+  color: hsl(0, 0%, 30%);
+  text-shadow: 2px 2px 2px hsl(0, 0%, 0%, 0.75);
+  margin-bottom: 25px;
+}
+
+#timer-controls button{
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px 20px;
+  margin: 5px;
+  min-width: 125px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  transition: background-color 0.5s ease;
+}
+
+#startBtn{
+  background-color: hsl(115, 100%, 40%);
+}
+
+#startBtn:hover{
+  background-color: hsl(115, 100%, 30%);
+}
+
+#stopBtn{
+  background-color: hsl(10, 90%, 50%);
+}
+
+#stopBtn:hover{
+  background-color: hsl(10, 90%, 40%);
+}
+
+#resetBtn{
+  background-color: hsl(205, 90%, 60%);
+}
+
+#resetBtn:hover{
+  background-color: hsl(205, 90%, 50%);
+}
+
+/* =============CALCULATOR====================== */
+
+#calculator-project-cointainer{
+  margin: 0px;
+  display: flex;
+  justify-content: center;/*horizontally center*/
+  align-items: center;/*vertically center*/
+  height: 800px;
+  background-color: hsl(0, 0%, 98%);
+}
+
+#calculator-container{
+  font-family: Arial, sans-serif;
+  background-color: hsl(0, 0%, 15%);
+  border-radius: 15px;
+  max-width: 500px;
+  overflow: hidden;
+}
+
+#display-number{
+  width: 100%;
+  padding: 20px;
+  font-size: 5rem;
+  text-align: left;
+  color: white;
+  border: none;
+  background-color: hsl(0, 0%, 20%);
+}
+#calculator-keys{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 25px;
+}
+
+#calculator-keys button{
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
+  border: none;
+  background-color: hsl(0, 0%, 30%);
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#calculator-keys button:hover{
+  background-color: hsl(0, 0%, 40%);
+}
+
+#calculator-keys button:active{
+  background-color: hsl(0, 0%, 50%); 
+  /*to make button flash*/
+}
+
+#calculator-keys .operator-btn{
+  background-color: hsl(35, 100%, 55%);
+}
+
+#calculator-keys .operator-btn:hover{
+  background-color: hsl(35, 100%, 65%);
+}
+
+#calculator-keys .operator-btn:active{
+  background-color: hsl(35, 100%, 75%);
+}
+/* ============Event listner (emoji box)====================================== */
+#click-me-container{
+ background-color: lightgreen;
+ width: 300px;
+ height: 300px;
+ font-size: 4.1rem;
+ font-weight: bold;
+ display: flex;
+ align-items: center;
+ text-align: center;
+}
+/* =============Event listner key movement (motion box)===================================== */
+#event-keys-container{
+  background-color: lightblue;
+  width: 200px;
+  height: 200px;
+  font-size: 7.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+/* =======ROCK-PAPER-SCISSORS GAME================== */
+#rock-paper-scissors-container{
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 700px;
+}
+
+#rock-paper-scissors-heading{
+  font-size: 3.5rem;
+  color: hsl(0, 0%, 20%);
+}
+
+.choices-btn-container{
+  margin-bottom: 30px;
+}
+
+.choices-btn-container button{
+  font-size: 7.5rem;
+  min-width: 160px;
+  margin: 0 10px;
+  border-radius: 250px;
+  background-color: hsl(200, 100%, 50%);
+  cursor: pointer;
+  transition: background-color 0.5s ease;
+}
+
+.choices-btn-container button:hover{
+  background-color: hsl(200, 100%, 70%);
+}
+
+#computer-display-container, 
+#player-display-container {
+  font-size: 3rem;
+}
+
+#result-display-container {
+  font-size: 5rem;
+  margin: 30px 0;
+}
+
+.score-container{
+  font-size: 2rem;
+}
+
+.greenText,
+#player-score-display{
+  color: hsl(130, 84%, 54%);
+}
+
+.redText,
+#computer-score-display{
+  color: hsl(0, 84%, 60%);
+}
+/* =============IMAGE SLIDER================== */
+.image-slider-conatiner{
+  position: relative;
+  width: 60%;
+  margin: auto; /*automatically centre images*/
+  overflow: hidden;
+}
+
+.image-slides{
+  display: flex;
+  justify-content: center;
+}
+
+.image-slider-conatiner img{
+  width: 70%;
+  display: none;
+}
+
+img.displaySlide{
+  display: block;
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+.image-slider-conatiner button{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  padding: 10px 15px;
+  background-color: hsla(0, 0%, 0%, 0.4);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.prev-btn{
+  left: 0;
+}
+
+.next-btn{
+  right: 0;
+}
+
+@keyframes fade {
+  from {opacity : .5}
+  to {opacity: 1}
+}
+/* =============WEATHER APP================== */
+.weather-app-container{
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: hsl(0, 0%, 95%);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 700px;
+}
+
+.weather-form{
+  margin: 20px;
+}
+
+.city-input{
+  padding: 10px;
+  font-size: 2rem;
+  font-weight: bold;
+  border: 2px solid hsla(0, 0%, 20%, 0.3);
+  border-radius: 10px;
+  margin: 10px;
+  width: 300px;
+}
+
+.weather-form button[type="submit"] {
+  padding: 10px 20px;
+  font-weight: bold;
+  font-size: 2rem;
+  background-color: hsl(122, 39%, 50%);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.weather-form button[type="submit"]:hover{
+  background-color: hsl(122, 39%, 40%);
+}
+
+.weather-card{
+  background: linear-gradient(180deg, hsl(210, 100%, 75%), hsl(40, 100%, 75%));
+  padding: 50px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 5px hsla(0, 0%, 0%, 0.5);
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weather-app-container h1{
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.weather-app-container p{
+  /* font-size: 1.5rem; */
+  margin: 5px 0;
+}
+
+.city-display,
+.temp-display{
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: hsla(0, 0%, 0%, 0.75);
+  margin-bottom: 25px;
+}
+
+.humidity-display{
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.desc-display{
+  font-style: italic;
+  font-weight: bold;
+  font-size: 2rem;
+}
+
+.weather-emoji{
+  margin: 0;
+  font-size: 7.5rem;
+}
+
+.error-display{
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: hsla(0, 0%, 0%, 0.75);
+}

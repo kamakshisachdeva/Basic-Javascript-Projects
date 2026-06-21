@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+  body{
+    background-color: rgb(168, 168, 255);
+  }
+  .password-container{
+    display: block;
+    margin-bottom: 20px;
+  }
+  </style>
+</head>
+<!--
+  <h1 id="my-heading" >Food R Us</h1>
+  <div class="fruits">Apple</div>
+  <div class="fruits">Orange</div>
+  <div class="fruits">Banana</div>
+
+  <h4>Root Vegetable</h4>
+  <ul>
+    <li>Beets</li>
+    <li>Carrots</li>
+    <li>Patatoes</li>
+  </ul>
+
+  <h4>Not Root Vegetable</h4>
+  <ul>
+    <li>Brocoli</li>
+    <li>Celery</li>
+    <li>Cucumber</li>
+  </ul>
+
+  <hr style="height: 1px; background-color: #333; border: none;">
+  <hr style="height: 1px; background-color: #333; border: none;">
+-->
+
+<!--
+  <h5> ul 1 : some-fruits</h5>
+  <ul id="some-fruits">
+    <li id="apple">apple</li>
+    <li id="banana">banana</li>
+    <li id="orange">orange</li>
+  </ul>
+
+  <h5> ul 2 : some-vegetables</h5>
+  <ul id="some-vegetables">
+    <li id="carrots">carrots</li>
+    <li id="capcicum">capcicum</li>
+    <li id="cucumber">cucumber</li>
+  </ul>
+
+  <h5> ul 2 : some-deeserts</h5>
+  <ul id="some-deeserts">
+    <li id="cake">cake</li>
+    <li id="pastry">pastry</li>
+    <li id="ice cream">ice cream</li>
+  </ul>
+-->
+  
+<script type="module">
+        
+    /*
+    //Math realted methods
+    Math.PI;
+    Math.E;
+    Math.round();
+    Math.floor(); //always round down
+    Math.ceil(); // always round up
+    Math.trunc(); //eleminate decimal portion
+    Math.pow(2,8);
+    Math.sqrt(81);
+    Math.log(); //noral log
+    Math.sin();//cos tan 
+    Math.abs(-23.4); //positive number
+    Math.sign();//1 or 0 or -1
+    Math.min(x,y,z);//or min
+    */
+
+    /*
+    //generating random number
+    let random_number=Math.random();
+    console.log(random_number)
+    // between 0 and 1
+
+    //to generate a random number between 1 and 6 (eg roll a dice)
+    let ran_Num= Math.floor(Math.random()*100)+1;
+    console.log(ran_Num);
+
+    //generating in a range of numbers
+    const min=50;
+    const max=100;
+
+    let ranNum= Math.floor(Math.random()*(max-min))+min;
+    console.log(ranNum);
+
+    let age=25;
+    let age_what= age>=18 ? "You're an adult" : "You're a minor";
+    console.log(age_what);
+
+    */
+   /*
+    //ternary operator if else condition
+    let purchaseAmount=99;
+    let discount = purchaseAmount>=100 ? 10 : 0;
+    console.log(`Your total is: $${purchaseAmount-purchaseAmount *(discount/100)}`);
+
+    */
+   /*
+    //switch else if statements
+
+    let day='pizza';
+    switch(day){
+      case 1:
+        console.log("It is Monday");
+        break;
+      case 2:
+        console.log("It is Tuesday");
+        break;
+      case 3:
+        console.log("It is Wednesday");
+        break;
+      case 4:
+        console.log("It is Thrusday");
+        break;
+      case 5:
+        console.log("It is Friday");
+        break;
+      case 6:
+        console.log("It is Saturday");
+        break;
+      case 7:
+        console.log("It is Sunday");
+        break;
+      // default:
+      //   console.log(`${day} is not a day`)
+      // if no case matched and no default case then no code excuted and switch is exout
+    }
+
+    let testScore=88;
+    let letterGrade;
+    switch(true){
+      case testScore>=90:
+        letterGrade="A";
+        break;
+      case testScore>=80: // no need to make x>=80 and x<90 becayse switch examines top to case first so if it satisfy other cases not checked
+        letterGrade = "B"
+        break;
+      case testScore>=70:
+        letterGrade = "C"
+        break;
+      case testScore>=60:
+        letterGrade = "D"
+        break;
+      default: 
+        letterGrade="F";
+    }
+    console.log(letterGrade);
+
+    */
+
+
+    /*
+    //string methods
+    let userName= "this is kmaa    ";
+    console.log(userName);
+    console.log(userName.charAt(7));
+    console.log(userName.indexOf(" ")); // first occurrance
+    console.log(userName.lastIndexOf(" "));
+    console.log(userName.length); //it is a property
+    userName=userName.trim(); // removes extra spaces after end
+    console.log(userName);
+    console.log(userName.toUpperCase()); //toLowerCase
+    console.log(userName.repeat(3));
+    let result=userName.startsWith(" "); // returns a boolean value :: also endsWith
+    console.log(result);
+
+    if(userName.includes(" ")){
+      console.log("Your username can not contain ' '");
+    }
+
+    let phoneNumber="123-456-7890";
+    console.log(phoneNumber);
+    //phoneNumber=phoneNumber.replace("-","");
+    phoneNumber=phoneNumber.replaceAll("-","");
+    phoneNumber=phoneNumber.padStart(10, "0");
+    //length of string and add the element at start untill string obtains that length
+    phoneNumber = phoneNumber.padEnd(15,"0");
+    //length of string and add the element at end untill string obtains that length
+    console.log(phoneNumber);
+
+    //string slicing
+    const fullName="Bro Code";
+    let firstName = fullName.slice(0,3);
+    // .slice(start,end) ending index is exclusive it is not included in the new string
+    console.log(firstName);
+    //let lastName=fullName.slice(4,8);
+    let lastName=fullName.slice(4); // do not need to give ending index if you want till last element
+    console.log(lastName);
+    let firstChar=fullName.slice(0,1);
+    let lastChar=fullName.slice(-1); //from last element
+    console.log(`${firstChar}   ${lastChar}`);
+    //if srting changed tying indexs manually may cause error
+    
+   const fullName="Kmaa Here";
+   let firstName= fullName.slice(0,fullName.indexOf(" "));
+   console.log(firstName);
+   let lastName= fullName.slice(fullName.indexOf(" ")+1);
+   console.log(lastName);
+
+   const email= "thisiskmaa@gmail.com";
+   let username=email.slice(0,email.indexOf("@"));
+   console.log(username);
+   let extension= email.slice(email.indexOf("@")+1);
+   console.log(extension);
+    // string slicing = creating a substring from a portion of another string
+
+    */
+
+    /*
+    //Method chaining  = calling one method after another in one continuous line of code
+
+    let username=window.prompt("Enter your username: ");
+    console.log(username);
+    
+    // username=username.trim();
+    // let letter = username.charAt(0);
+    // letter=letter.toUpperCase();
+
+    // let extraChar= username.slice(1);
+    // extraChar= extraChar.toLowerCase();
+    // username= letter+ extraChar;
+    // console.log(username);
+
+    // ======== Method Chaining =========
+    username=username.trim().charAt(0).toUpperCase() + username.trim().slice(1).toLowerCase();
+    console.log(username);
+
+    */
+    // =   assignment operator
+    // ==  comparison operator(compare values);
+    // === strict comparison operator (comapare value and datatype)
+    // !=  inequality operator
+    // !== strict inequality operator
+
+
+    // let username="";
+    //in ehile loop then the output becomes hello undefined because it is neither empty string nor null so while loop not entered
+    //::EMPTY STRING :: This is a value. It means a text or string exists, but it contains zero characters ::NULL:: This is the absence of a value. It means no data exists
+    // while(username === "" || username === null){
+    //   username=window.prompt("Enter your name: ");
+    // }// nothing happen if pressed ok while loop runs again and again untill the condition is not true also if press cancel then :: Hello Null but we can also remove this 
+
+
+    // let username; // no need to set username to null in do while loop
+    // do{
+    //   username=window.prompt("Enter your name: ");
+    // }while(username === "" || username === null);
+    
+    // console.log(`Hello ${username}`);
+/*
+    let loggedIn = false;
+    let username;
+    let password;
+
+    while(!loggedIn){
+      username = window.prompt(`Enter your username`);
+      password = window.prompt(`Enter your password`);
+
+      if(username === "myUsername" && password === "myPassword"){
+        loggedIn = true;
+        console.log("You are logged in!");
+      }else{
+        console.log("Invalid  credentials! Please try again");
+      }
+    }
+*/
+
+    // function happyBirthday(username, age){
+    //   console.log("Happy Birthday to You!");
+    //   console.log("Happy Birthday to You!");
+    //   console.log(`Happy Birthday dear ${username}!`);
+    //   console.log(`You are ${age} old!`);
+    // }
+    // happyBirthday("Kmaa", 20);
+
+
+
+    // IS EVEN?
+    /*
+    function isEven(num){
+      return num %2 ===0 ? true : false;
+    }
+    
+    console.log(isEven(138));
+
+    let fruits=["apple","orange", "mangoe"];
+    fruits.push("coconut");// add at last
+    fruits.pop(); // remove last element
+    fruits.unshift("banana"); // add at first
+    fruits.shift(); // remove first element
+
+    console.log(fruits.length); //length or no. of element of array
+    console.log(fruits.indexOf("apple"));
+    console.log(fruits.indexOf("coconut")); // if that element doesn't exist then -1 value returned
+    console.log(fruits);
+
+    for(let i=0;i<fruits.length;i++){
+      console.log(fruits[i]);
+    }
+
+    console.log("\n");
+
+    for(let i=fruits.length -1;i>=0;i--){
+      console.log(fruits[i]);
+    } // index 0 to length-1 only
+
+    console.log("\n");
+
+    fruits.sort().reverse(); 
+    for(let fruit of fruits){ // any name in place of for
+      console.log(fruit);
+    }
+
+    let milk=["oats", "almond", "banana"];
+    console.log(milk);
+    // milk.sort(); // alphabetically
+    // console.log(milk);
+    milk.reverse(); // reverse alphabetically
+    console.log(milk);
+    */
+
+    /*
+   //spread operator (...)
+   let nums = [1,2,3,4,5];
+   let maximum = Math.max(...nums); // Nan cannot put arr into max function
+    // ... tske out all the elements inside
+   console.log(maximum);
+
+   let username = "this is kmaa";
+   let letters = [...username];
+   console.log(letters);
+   letters = [...username].join("-");
+   console.log(letters);
+
+   let fruits = ["apples", "mango", "orange"];
+   let newFruits=[...fruits];
+   //creating a shallow copy means differet data structure but identical elements
+   console.log(fruits);
+   console.log(newFruits);
+
+   // combing to arrays using spread operator
+   let vegetables = ["carrots","patato","celery"];
+   let food = [...fruits, ...vegetables, "milk"];
+   console.log(food);
+    
+
+
+   //rest parameters (...rest) bunddles separate elements into an array
+    function openFridge(...foods){
+      console.log(foods); // bind into an array
+      console.log(...foods); // to display separately
+    }
+
+    function getFood(...foods){
+      return foods;
+    }
+
+    const food1="pizza";
+    const food2="shushi";
+    const food3="milk";
+    const food4="bread toast";
+    const food5="ramen";
+
+    //openFridge(food1, food2, food3, food4, food5);
+    //i am a strong girl trust 
+    //i can do it
+    const foods= getFood(food1, food2, food3, food4, food5); // without using [] return value is array
+    console.log(foods);
+
+    function avgsum(...numbers){
+      let result = 0;
+      for(let number of numbers){
+        result += number;
+      }
+      return result / numbers.length;
+    }
+
+    const totalavg = avgsum(1,2,3,10);
+
+    console.log(`Your total is ${totalavg}`);
+
+    function combineString(...strings){
+      return strings.join(" "); // if no parameter () joined using ,
+    }
+    const fullName = combineString("This","Kmaa");
+    console.log(fullName);
+    */
+
+    /*
+  function generatePassword(passwordLength, inscludeLowercase, includeUppercase, includeNumbers, includeSymbols){
+  const lowercaseChars = "abcdefghijklmnopqrstuvwxyz";
+  const uppercaseChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const numberChars = "0123456789";
+  const symbolChars = "!@#$*&_^";
+
+  let allowedChars = "";
+  let password = ""; 
+
+  allowedChars += inscludeLowercase ? lowercaseChars : "";
+  allowedChars += includeUppercase ? uppercaseChars : "";
+  allowedChars += includeNumbers ? numberChars : "";
+  allowedChars += includeSymbols ? symbolChars : "";
+
+  if(passwordLength <= 0){
+    return `(password length must be atleast 1)`;
+  }
+  if(allowedChars.length === 0){
+    return `(At least 1 set of chararter needs to be selected)`;
+  }
+  for(let i = 0; i< passwordLength ; i++){
+    const randomIndex = Math.floor(Math.random() *allowedChars.length);
+    password += allowedChars[randomIndex];
+  }
+  return password;
+}
+const passwordLength = 12;
+const inscludeLowercase = true;
+const includeUppercase = true;
+const includeNumbers = true;
+const includeSymbols = true;
+
+const password = generatePassword(passwordLength,
+                                inscludeLowercase,
+                                includeUppercase,
+                                includeNumbers,
+                                includeSymbols);
+
+console.log(`Generated Password : ${password}`);
+*/
+
+/*
+//callback handling asynchronous functions callings
+
+hello(leave);
+
+function hello(callback){
+  // setTimeout(function (){
+  //   console.log("hello");
+  // }, 3000);
+  console.log("hello");
+  callback();
+  console.log("\n");
+}
+function leave(){
+  console.log("leave");
+}
+function goodbye(){
+  console.log("goodbye");
+}
+
+sum(displayPage, 1, 2);
+
+function sum(callback, x , y){
+  let result = x + y;
+  callback(result);
+}
+
+function displayConsole(result){
+  console.log(result);
+}
+
+function displayPage(result){
+  document.getElementById("myh1").textContent = result;
+}
+
+//forEach()
+let numbers= [1, 2, 3, 4, 5];
+//console.log(numbers.forEach); // iterate over the elements of an array
+numbers.forEach(double);
+numbers.forEach(display);
+// foreach provides arrguments named :: element, index, array 
+
+function double(index, array, element){
+  array[index] = element * 2;
+}
+
+function display(element, index){
+  console.log(element);
+}
+
+let fruits = [ "apple", "orange", "banana", "coconut"];
+
+fruits.forEach(capitalize);
+fruits.forEach(displayFruits);
+
+function displayFruits(element, index, array){
+  console.log(element);
+  // array[index]= element.toUpperCase();
+  // console.log(element);
+}
+
+// not working becasue for same function array idex and element variable both are same variables::
+// element = "apple"
+// console.log(element);      // apple
+
+// array[index] = "APPLE";    // array is updated
+
+// console.log(element);      // still apple
+
+//separately works make other function upper case that changes array and then call display fruits to display updated array 
+
+// cappitalise first letter of array element
+
+function capitalize(element, index, array){
+  array[index] = element.charAt(0).toUpperCase() + element.slice(1);
+}
+  """""""""""""""""""""((((((((((((((()))))))))))))))"
+
+  //maps() :: returns a new array
+
+  const numbers=[1 ,2 ,3 ,4 , 5];
+  
+  const squares= numbers.map(square); //returns a new array
+
+  console.log(squares);
+  console.log("\n");
+  console.log(numbers);
+
+  function square(element){
+    return Math.pow(element, 2);
+  }
+
+  const students= ["alpha", "beta"];
+
+  const stdUpper = students.map(upperCase);
+  console.log(stdUpper);
+
+  function upperCase(element){
+    return element.toUpperCase();
+  }
+
+  const dates=["2026-05-13", "2027-05-13", "2028-05-13"];
+
+  const formattedDate = dates.map(dateFormat);
+  console.log(formattedDate);
+  function dateFormat(element){
+    const parts = element.split("-");
+    return `${parts[1]}/${parts[2]}/${parts[0]}`
+  }
+    
+   
+  //reduce()
+  const prices = [5, 25, 10, 100, 34];
+
+  const total = prices.reduce(sum);
+
+    console.log(`$${total.toFixed(2)}`)
+  function sum(accumulator, element){
+    // acc= 5 , ele=25 >> acc= 30 + ele = 10;;;;
+    console.log(accumulator);
+    console.log(element);
+    console.log("\n")
+    return accumulator + element;
+  }
+
+  const grades=[75, 67,87,34,7,56,87,98,45];
+
+  const maximum = grades.reduce(getMax);
+
+  console.log(maximum);
+  function getMax(accumulator, element){
+    return Math.max(accumulator, element);
+  }
+  //function expression :: assigning function to a variable or a value
+  
+  const hello = function(){
+    console.log("hello");
+  } 
+  hello();
+//function (callback) or function expression a parameter
+  setTimeout(hello, 3000);
+
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+  const squares = numbers.map(function (element){
+    return Math.pow(element, 2)
+  });
+  console.log(squares);
+  
+  // arrow functions
+  function goodfun(){
+    console.log("good");
+  }
+
+  const good = () => console.log("good again");
+  goodfun();
+  console.log("\n");
+  good();
+
+  const newUser = (name, age) => {
+                                  console.log(`Hello ${name}`);
+                                  console.log(`You are ${age} years old`);
+  };
+
+  newUser("kma",18);
+
+  setTimeout( () => console.log("its a timer arrow function"), 4000 );
+
+  const numbers = [1, 2, 3, 4, 5, 6];
+  const squares = numbers.map((element) => Math.pow(element,2));
+  console.log(squares);
+  const evenNumbers = numbers.filter((element) => element % 2 ===0);
+  console.log(evenNumbers);
+  const total = numbers.reduce((accumulator, element) => accumulator + element);
+  console.log(total);
+
+  
+
+  //Java Script Objects
+  //collection of related properties and methods
+  const person2 = {
+    firstName: "patrik",
+    lastName: "star",
+    age: 17,
+    isEmployee: false,
+    sayHello: function(){console.log("hello i am patrik....")},
+  }
+  person2.sayHello();
+
+  
+  //this = refernce to the obj where THIS is used 
+  //the object depends on the immediate context
+  //person.name = this.name
+
+  const person1 = {
+    name: "sponge",
+    favFood: "burgers",
+    sayHello: function(){console.log(`Hi! I am ${this.name}`)},
+  }
+
+  const person3 = {
+    name: "square",
+    favFood: "pizza",
+    sayHello: function(){console.log(`Hi! I am ${this.name}`)},
+    //this do not work with arrow functions 'this' inherits from outer space usually window or unefined here
+  }
+
+  person1.sayHello();
+  person3.sayHello();
+
+  console.log(this); // returns window object
+
+  //constructor = special method for defining the properties and methods of the objects
+
+  function Car(make, model, year, color){
+    this.make = make;//, also works
+    this.model = model;//, also works
+    this.year = year;//, also works
+    this.color = color;//, also works
+    this.drive = function(){console.log(`You drive the ${this.model}`)};
+  }
+
+  const car1 = new Car("ford", "mustang", 2024, "red");
+  const car2 = new Car("chevrolet", "camaro", 2025, "blue");
+  const car3 = new Car("dodge", "charger", 2026, "silver");
+
+  console.log(car1);
+  console.log(car2);
+  console.log(car3);
+
+  car1.drive();
+  car2.drive();
+  car3.drive();
+  console.log("\n");
+
+ 
+  //class = (ES6 feature) provides a more structures and cleaner way to work with the objects compated to traditional constructor functions  
+
+  class Products{
+    constructor(name, price){
+      this.name = name;
+      this.price = price;
+    }
+
+    //inside class we don't need function keyword
+
+    displayProduct(){
+      console.log(`Product: ${this.name}`);
+      console.log(`Price: $${this.price.toFixed(2)}`);
+      console.log("\n")
+    }
+
+    calculateTotal(salesTax){
+      return this.price + (this.price * salesTax);
+    }
+  }
+
+  const salesTax= 0.05;
+
+  const product1 = new Products("shirt", 19.99);
+  const product2 = new Products("T-shirt", 199.99);
+
+  product1.displayProduct();
+  product2.displayProduct();
+
+  const total = product1.calculateTotal(salesTax);
+  console.log(`Total price (with tax): $${total.toFixed(2)}`);
+
+  const total2 = product2.calculateTotal(salesTax);
+  console.log(`Total price (with tax): $${total2.toFixed(2)}`);
+
+  // static = ketword defines properties properties or methods that belong to a class otself rather than the objects created from that class (class owns anyhting static, not the object)
+
+  class MathUtil{
+    static PI = 3.14159;
+
+    static getDiameter(radius){
+      return radius*2;
+    }
+
+    static getCircumference(radius){
+      return 2 * this.PI *radius;
+    }
+  }
+  console.log(MathUtil.PI); // DON't have to  create an object to access PI property of class
+  console.log(MathUtil.getDiameter(10));
+  console.log(MathUtil.getCircumference(10));
+
+  const obj1 = new MathUtil();
+  console.log(obj1.PI); //undefined 
+
+  //====================================================
+  class User{
+
+    static userCount = 0;
+
+    constructor(username){
+      this.username = username;
+      User.userCount ++;
+    }    
+
+    sayHello(){
+      console.log(`Hello, my username is ${this.username}`);
+    }
+
+    static getUserCount(){
+      console.log(`There are ${User.userCount} users online.`)
+    }
+  }
+
+  const user1 = new User("sponge");
+  const user2 = new User("sanndy");
+
+  console.log(user1.username);
+  console.log(user2.username);
+  console.log(user1.userCount); // undefined because userCount is static
+  console.log(User.userCount);
+
+  user1.sayHello();
+  user2.sayHello();
+  User.getUserCount();
+  //inheritance (parent -> child) :: code reuseablility
+ 
+
+// super :: keyword
+// extend a method from the parents
+class Animal{
+    constructor(name, age){
+      this.name = name;
+      this.age = age;
+    }
+
+    move(name, speed){
+      console.log(`The ${this,name} moves at a speed of ${speed}mph.`);
+    }
+  }
+
+  class Rabbit extends Animal{
+    constructor(name, age, runSpeed){
+      super(name, age);
+      this.runSpeed = runSpeed;
+    }
+    run(){
+      console.log(`This ${this.name} can run`);
+      super.move(this.name, this.runSpeed);
+    }
+  }
+  class Fish extends Animal{
+    constructor(name, age, swimSpeed){
+      super(name, age);
+      this.swimSpeed = swimSpeed;
+    }
+    swim(){
+      console.log(`This ${this.name} can swim`);
+      super.move(this.name, this.swimSpeed);
+    }
+  }
+
+  class Hawk extends Animal{
+    constructor(name, age, flySpeed){
+      super(name, age);
+      this.flySpeed = flySpeed;
+    }
+    fly(){
+      console.log(`This ${this.name} can fly`);
+      super.move(this.name, this.flySpeed);
+    }
+  }
+
+  const rabbit = new Rabbit("rabbit", 1, 25);
+  const fish = new Fish("fish", 2, 12);
+  const hawk = new Hawk("hawk", 3, 50);
+  //call super constructor before using this keyword inside constructor
+  rabbit.run();
+  fish.swim();
+  hawk.fly();
+
+  //getters and setter used for read and write properties
+  //getters :: makes a property readable
+  //setters :: makes a property writable and validating input
+
+  class Rectangle{
+    constructor(width, height){
+      this.width = width;
+      this.height = height;
+    }
+    set width(newWidth){
+      if(newWidth > 0){
+        this._width = newWidth; //_width :: means _width is a private property it is different from origninal width property
+      }else{
+        console.error("Width must be a positive number")
+      }
+    }
+
+    set height(newHeight){
+      if(newHeight > 0){
+        this._height = newHeight;
+      }else{
+        console.error("Height must be a positive number")
+      }
+    }
+
+    get width(){
+      return `${this._width.toFixed(1)}cm`;
+    }
+
+    get height(){
+      return `${this._height.toFixed(1)}cm`;
+    }
+
+    get area(){
+      return `${(this._width * this._height).toFixed(1)}cm^2`;
+    }
+  }
+
+  const rectangle = new Rectangle(3,4);
+
+  console.log(rectangle.width);
+  console.log(rectangle.height);
+  console.log(rectangle.area);
+  console.log("\n");
+
+  //=============================================
+
+class Person{
+  constructor(firstName, lastName, age){
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.age = age;
+  }
+
+  set firstName(newFirstName){
+    if(typeof newFirstName === "string" && newFirstName.length > 0 ){
+      this._firstName = newFirstName;
+    }else{
+      console.error("First name must be a non- empty string");
+    }
+  }
+
+  set lastName(newLastName){
+    if(typeof newLastName === "string" && newLastName.length > 0 ){
+      this._lastName = newLastName;
+    }else{
+      console.error("Last name must be a non- empty string");
+    }
+  }
+
+  set age(newAge){
+    if(typeof newAge === "number" && newAge > 0 ){
+      this._age = newAge;
+    }else{
+      console.error("Age must be a positive number");
+    }
+  }
+
+  get firstName(){
+    return this._firstName;
+  }
+
+  get lastName(){
+    return this._lastName;
+  }
+
+  get age(){
+    return this._age;
+  }
+
+  get fullName(){
+    return this._firstName + " " + this._lastName;
+  }
+}
+
+const person = new Person("abc", "xyz", 20);
+
+console.log(person);
+console.log(person.firstName);
+console.log(person.lastName);
+console.log(person.age);
+console.log(person.fullName);
+
+//destructuring = extracting values from arrays and objects, then  assign them to variables  in a convenient way
+// [] = to perform array destructuring
+// {} = to perform array destructuring
+
+// =============== Example 1 ================
+//SWAP THE VALUES OF TWO VARIABLES
+
+let a = 1;
+let b = 2; 
+
+[a, b] = [b,a];
+//L.H.S is destructuring and R.H.S is array
+console.log(a + "\t" +b);
+
+// =============== Example 2 ================
+//SWAP 2 elements in an array
+
+const colors = ["red", "green", "yellow", "blue", "white"];
+
+[colors[0], colors[4]] = [colors[4], colors[0]];
+
+console.log(colors);
+
+// =============== Example 3 ================
+//ASSIGN ARRAY ELEMENTS TO VARIABLES
+
+const [firstColor, secondColor, thirdColor, ...extraColors] = colors;
+console.log(firstColor);
+console.log(secondColor);
+console.log(thirdColor);
+console.log(extraColors); // new array
+
+// =============== Example 4 ================
+//EXTRACT VALUES FROM OBJECTS
+
+const person1 = {
+  firstName: "bob",
+  lastName: "shampoo",
+  color: "yellow",
+  job: "wash",
+}
+
+const person2 = {
+  firstName: "sponge",
+  lastName: "dishwasher",
+  color: "green",
+  // job: "washdishes",
+}
+
+// const {firstName, lastName, color, job} = person1;
+// console.log(firstName);
+// console.log(lastName);
+// console.log(color);
+// console.log(job);
+
+// const {firstName, lastName, color, job="dish washing"} = person2;
+// console.log(firstName);
+// console.log(lastName);
+// console.log(color);
+// console.log(job);                 // values can be assigned also
+
+// =============== Example 5 ================
+//DESTRUCTURING IN FUNCTION PARAMETERS
+
+//we can pass an object to function and destructure it when it is passed
+
+function displayDetails({firstName, lastName, color, job}){
+  console.log(`name: ${firstName} ${lastName}`);
+  console.log(`color: ${color}`);
+  console.log(`job: ${job}`);
+  console.log("\n");
+};
+
+displayDetails(person1);
+displayDetails(person2);
+
+// nested objects
+const computer = {
+  model: "x00oq0",
+  isWorking: true,
+  processes: {
+    input: ["keyboard", "mouse"],
+    output: ["monitor", "printer"],
+    cpu: "central micro processing unit",
+  }
+}
+console.log(computer.model);
+console.log(computer.isWorking);
+console.log(computer.processes.input);
+
+//loop through properties of nested object
+
+for(const property in computer.processes){
+  console.log(computer.processes[property]);
+}
+
+class Citizen{
+
+  constructor(name, age, ...address){
+    this.name = name;
+    this.age = age;
+    this.address = new Address(...address);
+  }
+}
+
+class Address{
+
+  constructor(street, city, country){
+    this.street = street;
+    this.city = city;
+    this.country = country;
+  }
+}
+
+const citizen1 = new Citizen("bob", 22, "124 st", "ny", "water");
+const citizen2 = new Citizen("mapp", 21, "124 stjr", "ny city", "apt");
+
+console.log(citizen1.address.city);
+console.log(citizen2.name);
+console.log(citizen2.address);
+
+// array of objects
+
+let fruits = [{name: "apple", color: "red", calories: 95},
+              {name: "orange", color: "orange", calories: 55},
+              {name: "banana", color: "yellow", calories: 15},
+              {name: "pinneapple", color: "green-yellow", calories: 20},
+              {name: "coconut", color: "white", calories: 30}];
+
+console.log(fruits);
+fruits.push({name: "grapes", color: "purple", calories: 44});console.log(fruits);
+fruits.pop();
+console.log(fruits);
+// fruits.splice(1,2);
+// console.log(fruits);
+fruits.forEach(fruit => console.log(fruit.name)); //fruit === element name
+const  maxFruit = fruits.reduce( (max, fruit) =>
+                                  fruit.calories > max.calories ?
+                                  fruit : max);
+console.log(maxFruit);
+
+// sort() :: sort elements of array on place
+//            Sorts elements as strings in Lexicographic order, not alphabetical
+//            Lexicographic = (alphabet + numbers + symbols) as strings
+
+let fruit = ["orange", "apple", "banana", "pineapple", "coconut"];
+console.log(fruit);
+fruit.sort();
+console.log(fruit);
+
+let numbers = [1, 23, 64, 34, 12, 68, 463];
+console.log(numbers);
+numbers.sort();
+console.log(numbers);
+
+numbers.sort((a, b) => a - b );// a-b < 0 :: false ,, a-b>0 :: true
+console.log(numbers); //correctly sorted 
+
+//reverse order
+numbers.sort((a, b) => b - a );
+console.log(numbers);
+
+const people = [{name: "bob", age: 30, gpa: 3.0},
+                {name: "sponge", age: 22, gpa: 2.8 },
+                {name: "bat", age: 10, gpa: 3.1},
+                {name: "ball", age: 20, gpa: 3.3}];
+// sort age wise         
+people.sort((a,b) => a.age - b.age);
+console.log(people);
+
+// sort name wise         
+people.sort((a,b) => a.name.localeCompare(b.name));
+console.log(people);
+//==========================================shuffle elements of array
+
+const cards = ['A', 1, 2, 3, 4, 5, 6, 7, 8, 9, 'J', 'Q', 'K'];
+console.log(cards);
+// cards.sort(() => Math.random() - 0.5);// inefficient for larger number of array elements 
+// console.log(cards);
+
+//Fisher-Yates algorithm
+
+shuffle(cards);
+console.log("==============Shuffling cards=================");
+console.log(cards);
+
+function shuffle(cards){
+
+  for(let i= cards.length - 1 ; i>=0 ; i--){
+    const random = Math.floor(Math.random() * (i +1));
+    [cards[i], cards[random]] = [cards[random], cards[i]];
+  }
+}
+
+// DATE objects in js (these can be changed and formatted)
+// Date(year, month, day, hour, minute, second, ms)
+
+const date1 =  new Date();
+console.log(date1);
+
+const date2 =  new Date(2024, 0, 1, 2, 3, 4, 5);
+// months 0 to 11
+// 13 == next year Fev and so on
+console.log(date2);
+
+const date3 =  new Date("2024-01-02T12:00Z"); //Z UTC time
+console.log(date3);
+
+// given ammount of time in ms since epic
+// epic :: date which your computer thinks time began
+const date4 =  new Date(0);
+console.log(date4);
+
+const date5 =  new Date(1700000000000); // 1700000000000ms after epic
+console.log(date5);
+
+// we can extract individual parameters
+
+const date = new Date();
+
+const year = date.getFullYear();
+console.log(year);
+
+const month = date.getMonth();
+console.log(month);
+
+const dayDate = date.getDate(); // today is 9th
+console.log(dayDate);
+
+const hour = date.getHours();
+console.log(hour);
+
+const min= date.getMinutes();
+console.log(min);
+
+const sec= date.getSeconds();
+console.log(sec);
+
+const day = date.getDay(); // sunday is 0
+console.log(day); // tuesday = 3
+
+date.setFullYear(2027);
+date.setMonth(0);
+date.setDate(12);
+date.setHours(5);
+date.setMinutes(22);
+date.setSeconds(30);
+
+console.log(date);
+
+const date11 = new Date("2023-01-31");
+const date22 = new Date("2023-12-31"); 
+
+if(date22 > date11){
+  console.log("Happy New Year");
+}
+console.log("\n \n \n \n \n \n \n")
+
+//============================================closure
+// a function defined inside of another function
+// inner function can access to the variables ans scope of outer function
+// allow private variables and state maintainance
+// used in js frameworks like: React, Vue, Angular
+
+function outer(){
+
+  let message = "hello"; // local (private) to function
+
+  function inner(){
+    console.log(message);
+  }
+  inner();
+}
+outer();
+
+
+// let count = 0;
+
+// function increment(){
+// //  let count = 0;
+//   count++;
+//   console.log(`Count increased to ${count}`);
+// }
+
+// increment();
+// increment(); // redeclare count variable again so again count = 0 :: +1 = 1
+
+// closing above function in an outer function
+function createCounter(){
+
+  let count = 0;
+
+  function increment(){
+  //  let count = 0;
+    count++;
+    console.log(`Count increased to ${count}`);
+  }
+
+  function getCount(){
+    return count;
+  }
+
+  // return {increment: increment}
+  // we will retrn an object :: with a property increment which has value increment
+  //or directly use function (shortcut for above) we are returning increment method ?
+  return {increment, getCount};
+}
+
+const counter = createCounter(); //obj counter that calls createCounter function
+counter.increment(); //createCounter clousure maintains the state
+counter.increment();
+counter.increment();
+counter.increment();
+
+// console.log(counter.count); //undefined :: use get count function to access private var
+
+console.log(counter.getCount());
+
+//example ==============================
+
+function createGame(){
+
+  let score = 0;
+
+  function increaseScore(points){
+    score += points;
+    console.log(`+${points}pts`);
+  }
+
+  function decreaseScore(points){
+    score -= points;
+    console.log(`-${points}pts`);
+  }
+
+  function getScore(){
+    return score;
+  }
+
+  return {increaseScore, decreaseScore, getScore};
+}
+
+const game = createGame();
+
+game.increaseScore(5);
+game.increaseScore(6);
+game.decreaseScore(3);
+console.log(`The final score is ${game.getScore()}pts`)
+
+// score=1000000000000000000000; to secure store above code in closure
+
+// increaseScore(5);
+// increaseScore(6);
+// decreaseScore(3);
+//console.log(`The final score is ${getScore()}pts`);
+
+//==================setTimeout(callback, delay)============= schedule function
+// can use clearTimeout(timeout id) to cancel a timeout before it triggers
+const timeOutId = setTimeout(()=> window.alert("hello"), 3000);
+clearTimeout(timeOutId);
+
+
+let timeoutId;
+
+function startTimer(){
+  timeoutId = setTimeout(()=> window.alert("hello"), 3000);
+  console.log("STARTED");
+}
+
+function clearTimer(startTimer){
+  clearTimeout(timeoutId);
+  console.log("CLEARED");
+}
+
+//================================================================
+// ES6 Module = an external file that contains reuseable code that
+//              can be imported into other Javascript files.
+//              Write useable code for differnet applications
+//              can conatain variables, classes, functions...
+//              introduced as a part of ECMAScript 2015 update
+
+import {PI, getCircumference, getArea, getVolumn} from './mathUtil.js' ;
+console.log("\n");
+console.log(PI);
+console.log(getCircumference(12).toFixed(2)+"cm");
+console.log(getArea(12).toFixed(2)+"cm^2");
+console.log(getVolumn(12).toFixed(2)+"cm^3");
+*/
+// ###############################################33
+//ERROR HANDLING
+
+// //unknown refernce to x
+// try{
+//   console.log(x);
+// }
+
+// catch(error){
+//   console.error(error);
+// }
+
+// finally{
+//   console.log("this always executes");
+// }
+// console.log("Yay! end of program");
+/* =======================example
+try{
+  // const dividend = Number(window.prompt("Enter a dividend: "));
+  // const divisor = Number(window.prompt("Enter a divisor: "));
+
+  
+  const dividend = window.prompt("Enter a dividend: ");
+  const divisor = window.prompt("Enter a divisor: ");
+  // whats need of number()? 
+  if(divisor == 0){ // === 0 not work
+    throw new Error("You cann't divide by zero")
+  }
+  if(isNaN(dividend) || isNan(divisor)){
+    throw new Error("you must enter a number")
+  }
+
+  const result = dividend / divisor;
+  console.log(result);
+}
+
+catch(error) {
+  console.error(error);
+}
+console.log("u reached the end");
+
+
+//DOM Document Object Model
+console.log(document); //html document
+console.dir(document); //dir: directary conatains all the properties
+
+document.title = "series";
+//document.body.style.backgroundColor = "hsl(0, 0%, 15%)";
+const username= "kmaa";
+//const welcomeMsg = document.getElementById("welcome-msg");
+//welcomeMsg.textContent += username === "" ? "Guest"
+//: username;
+
+//Element selectors :: methods used to target and manipulate elements
+
+//getElementById()
+const myHeading = document.getElementById("my-heading");
+myHeading.style.backgroundColor = "yellow"; //camelcase in dom 
+myHeading.style.textAlign = "center";
+console.log(myHeading); // html tag with style
+
+// if the id is not present then it returns null
+
+
+//getElementClassName()
+//similar to to array but diff
+//do not have build in for each method
+
+const fruits = document.getElementsByClassName("fruits");
+console.log(fruits);
+
+fruits[0].style.backgroundColor = "orange";
+
+//iterate
+for(let fruit of fruits){
+  fruit.style.backgroundColor = "purple";
+}
+//typecase html collection to array
+// use class ARRAY
+
+//now we can use foreach
+Array.from(fruits).forEach(fruit => {
+  fruit.style.backgroundColor = "pink";
+});
+
+//getElementByTagName()
+
+const h4Elements = document.getElementsByTagName("h4");
+const liElements = document.getElementsByTagName("li");
+console.log(h4Elements);
+
+h4Elements[0].style.backgroundColor = "yellow";
+
+// for loop
+for(let h4Element of h4Elements){
+  h4Element.style.backgroundColor = "yellow";
+}
+// for(let liElement of liElements){
+//   liElement.style.backgroundColor = "lightgreen";
+// }
+//this is html collection not array
+//to use array methods
+//typecast to array
+
+Array.from(h4Elements).forEach(h4Element => {
+  h4Element.style.textAlign = "center";
+})
+
+// .querySelector(); first matching element or null if not found or selct a tag name
+const element = document.querySelector(".fruits");
+const ulElemnent = document.querySelector("ul")
+
+element.style.backgroundColor = "lightblue";  // selected first element of that class
+
+ulElemnent.style.color = "brown";
+
+//.querSelectorAll():: returns a NODELIST similar to html collections but has buid in methods similar to array but these are static they do not dynamicaaly update in dom
+
+const fruitss = document.querySelectorAll(".fruits");
+
+fruitss[1].style.backgroundColor = "orange";
+
+const food = document.querySelectorAll("li");
+//build in for each
+food.forEach(food => { //food is parameter? why not put in ()
+  food.style.fontWeight = "bold";
+})
+
+//DOM navigation = the process of navigating through the
+//                 structure of an HTML document using JS
+// .firstElementChild
+// .lastElementChild
+// .nextElementSibling
+// .previousElementSibling
+// .parentElement
+// . children
+
+//-------------- .firstElementChild -----------------
+//child element in any element found in an element eg ul list of fruits :: has three child elements
+
+  // <ul id="some-fruits"> == parent
+  //   <li>apple</li>      == first child
+  //   <li>banana</li>     == second child
+  //   <li>orange</li>     == last child
+  // </ul>
+const elementt = document.getElementById("some-fruits");
+const firstChild = elementt.firstElementChild;
+firstChild.style.backgroundColor = "brown";
+
+//select all ul first element child
+const ulElements = document.querySelectorAll("ul");
+
+ulElements.forEach(ulElement => {
+  const firstChild = ulElement.firstElementChild;
+  firstChild.style.backgroundColor = "silver";
+//-------------- .lasttElementChild -----------------
+  const lastChild = ulElement.lastElementChild;
+  lastChild.style.backgroundColor = "gold";
+});
+
+//-------------- .nextElementSibling -----------------
+const listElement = document.getElementById("some-fruits");
+const nextSibling = listElement.nextElementSibling;
+nextSibling.style.backgroundColor = "lime";
+//apple :: highlights next element
+//some-fruits :: highlights whole next vegetable html list
+
+//whole lists fruits vegetables desserts are siblings
+//body              -> grand pararent
+//each ul list      -> parents
+//elements of list  -> children
+
+//--------- .previousElementSibling -----------------
+const ulistElement = document.getElementById("orange");
+const previousSibling = ulistElement.previousElementSibling;
+previousSibling.style.backgroundColor = "olive";
+
+//--------- .parentElement -----------------
+const ullistElement = document.getElementById("orange");
+const parentElement = ullistElement.parentElement;
+parentElement.style.backgroundColor = "olive";
+//orange parent -> some-fruits so all some-fruits backgroundcolor changes
+//some fruits :: parent -> body so body backgroundColor changes
+
+//--------- .children -----------------
+// highlights all children of elements
+
+const Elem = document.getElementById("some-deeserts");
+const childElement = Elem.children;
+
+Array.from(childElement).forEach(child => {
+  child.style.backgroundColor = "teal";
+})
+*/
+</script>
+</body>
+</html>

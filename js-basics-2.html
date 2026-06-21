@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .box{
+      border: 3px solid;
+      width: 100%;
+      height: 125px;
+    }
+
+    #fruits-list{
+      margin-top: 120px;
+      border: 3px solid;
+      font-size: 2rem;
+    }
+
+    .btn {
+      font-size: 4rem;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 15px;
+      background-color: hsl(205, 100%, 60%);
+      color: white;
+    }
+
+    #btn-button, 
+    .button-set{
+      font-size: 4rem;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 15px;
+    }
+    /*css class*/
+    .enabled{
+      background-color: hsl(204, 100%, 50%);
+      color: white;
+    }
+    /*btn-button does not have this css class yet 
+    we will add it dynamically */
+
+    .hover{
+      box-shadow: 0 0 10px hsla(0, 0%, 0%, 0.2);
+      font-weight: bold;
+    }
+
+    .disabled{
+      background-color: hsl(0, 0%, 60%);
+      color: hsl(0, 0%, 80%);
+    }
+
+    #h1-heading{
+      font-size: 5rem;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="box1" class="box">
+    <p>Box 1</p>
+  </div>
+
+  <div id="box2" class="box">
+    <p>Box 2</p>
+  </div>
+
+  <div id="box3" class="box">
+    <p>Box 3</p>
+  </div>
+
+  <div id="box4" class="box">
+    <p>Box 4</p>
+  </div>
+  
+    <ol id="fruits-list">
+      <li id="apple">apple</li>
+      <li id="orange">orange</li>
+      <li id="banana">banana</li>
+    </ol>3
+
+    <div id="button-container" style="margin-bottom: 90px;">
+    <button class="btn">Button 1</button>
+    <button class="btn">Button 2</button>
+    <button class="btn">Button 3</button>
+    <button class="btn">Button 4</button>
+    </div>
+
+    <button id="btn-button">Button</button>
+
+    <h1 id="h1-heading">Hello</h1>
+
+    <div id="btn-set">
+      <button class="button-set">Btn 1</button>
+      <button class="button-set">Btn 2</button>
+      <button class="button-set">Btn 3</button>
+      <button class="button-set">Btn 4</button>
+    </div>
+
+  <script>
+    // create element================================
+    const newH1 = document.createElement("h1");
+
+    // add attributes and properties=================
+    newH1.textContent = "i will complete js lecture today";
+    newH1.id = "myH1";
+    newH1.style.color= "tomato";
+    newH1.style.textAlign= "center";
+
+    // append element to DOM==========================
+    document.body.append(newH1); // when append an element to parent that is the last child
+    document.body.prepend(newH1); // to make first child
+    document.getElementById("box1").append(newH1); //to append element into box1 
+
+    // sandwich between box 1 and box 2
+
+    const box2 = document.getElementById("box2");
+    document.body.insertBefore(newH1, box2);
+    // insertBefore(newElement, currentElement);
+
+    // if no box had an id ++ onlu class box
+    //use nodal list
+    const boxes = document.querySelectorAll(".box");
+    document.body.insertBefore(newH1, boxes[1]);
+
+    //REMOVE HTML ELEMENT============================
+    document.body.removeChild(newH1);
+    //if h1 present in box 1 
+    // document.getElementById("box1").removeChild(newH1);
+
+
+    //===============EXAMPLE <li>============================
+    // create element
+    const newItem = document.createElement("li");
+
+    //add attributes and properties
+    newItem.textContent = "coconut";
+    newItem.id = "coconut";
+    newItem.style.fontWeight = "bold";
+    newItem.style.backgroundColor = "lightgreen"
+    //append element to DOM
+    //document.body.append(newItem);
+    document.getElementById("fruits-list").append(newItem); // last child
+    document.getElementById("fruits-list").prepend(newItem); //fisr child
+
+    //insert in between
+    const fruit = document.getElementById("orange");
+    document.getElementById("fruits-list").insertBefore(newItem, fruit);
+    // also working if we directly write orange , banana, apple without ""
+
+    // if no id of items
+    const listItems = document.querySelectorAll("#fruits-list li");
+    document.getElementById("fruits-list").insertBefore(newItem, listItems[3]);
+
+    //REMOVE
+    document.getElementById("fruits-list").removeChild(newItem);
+
+
+    //EVENT LISTENERS IN JS======================
+    // Listen for specific events to create interactive web pages
+    // events : click, mouseover, mouseout
+    // .addEventListener(event, callback);
+
+    //key events : keydown, keyup
+
+    document.addEventListener("keydown", event =>{
+      console.log(`Key Down = ${event.key}`);
+    });
+
+    document.addEventListener("keyup", event =>{
+      console.log(`Key Up = ${event.key}`);
+    });
+
+    //NODELIST================================================
+    // static list
+    let btns = document.querySelectorAll(".btn");
+    console.log(btns);
+
+    //ADD HTML / CSS
+
+    btns.forEach(buttons =>{
+      buttons.style.backgroundColor = "green";
+      buttons.textContent += "🤩";
+    });
+
+    //CLICK event Listener
+
+    btns.forEach(buttons =>{
+      buttons.addEventListener("click", event =>{
+        event.target.style.backgroundColor = "tomato";
+        //change color if clicked on that button
+      });
+    });
+
+    //MOUSEOVER MOUSEOUT
+
+    btns.forEach(buttons =>{
+      buttons.addEventListener("mouseover", event =>{
+        event.target.style.backgroundColor = "hsl(120, 100%, 15%)";
+        //becomes darker
+      });
+    });
+
+    btns.forEach(buttons =>{
+      buttons.addEventListener("mouseout", event =>{
+        event.target.style.backgroundColor = "hsl(120, 100%, 25%)";
+      });
+    });
+
+    //ADD AN ELEMENT
+
+    const newBtn = document.createElement("button");
+    newBtn.textContent = "Button 5";
+    newBtn.classList = "btn"; // classlist here
+    document.getElementById("button-container").appendChild(newBtn); // but this button is not added in node list although it is in btn class
+
+    console.log(btns); // nodal list has 4 buttons 
+    // to add newbtn manually
+
+    btns = document.querySelectorAll(".btn");
+    console.log(btns); // 5th button added on NODAL LIST
+    console.log("\n\n\n\n");
+    //Remove an element from dom and nodal list
+
+    btns.forEach(button =>{
+      button.addEventListener("click", event =>{
+        event.target.remove();
+        btns = document.querySelectorAll(".btn"); //removes from nodal list
+        console.log(btns);
+      });
+    });
+
+    //CLASSLIST :: interact with javascript classes of Elements
+    //add(),   remove(),    toggle(if present, if not present),  replace(oldClass, newClass),     contain()
+
+    const buttonBtn = document.getElementById("btn-button");
+    buttonBtn.classList.add("enabled"); // css property added using class list
+    buttonBtn.classList.remove("enabled");
+
+    //buttonBtn.classList.add("hover");
+
+    /*
+    buttonBtn.addEventListener("mouseover", event =>{
+      event.target.classList.add("hover");
+    });
+
+    buttonBtn.addEventListener("mouseout", event =>{
+      event.target.classList.remove("hover");
+    });
+    using toggle inplace of add remove
+      */
+
+    buttonBtn.addEventListener("mouseover", event =>{
+      event.target.classList.toggle("hover");
+    });
+
+    buttonBtn.addEventListener("mouseout", event =>{
+      event.target.classList.toggle("hover");
+    });
+
+    buttonBtn.classList.add("enabled");
+
+    buttonBtn.addEventListener("click", event =>{
+      //contains returns true or false
+      if(event.target.classList.contains("disabled")){
+        event.target.textContent += "🫤";
+      }else{
+        event.target.classList.replace("enabled", "disabled");
+      }
+    });
+    
+    const h1Heading = document.getElementById("h1-heading");
+
+    h1Heading.classList.add("enabled");
+
+    h1Heading.addEventListener("click", event =>{
+      //contains returns true or false
+      if(event.target.classList.contains("disabled")){
+        event.target.textContent += "🫤";
+      }else{
+        event.target.classList.replace("enabled", "disabled");
+      }
+    });
+
+    h1Heading.classList.remove("enabled");
+
+    //------------- example using NODAL LIST
+
+    let buttonSet = document.querySelectorAll(".button-set");
+    buttonSet.forEach(button => {
+      button.classList.add("enabled");
+    });
+
+    buttonSet.forEach(button => {
+      button.addEventListener("mouseover", event =>{
+        event.target.classList.toggle("hover");
+      });
+    });
+
+    buttonSet.forEach(button => {
+      button.addEventListener("mouseout", event =>{
+        event.target.classList.toggle("hover");
+      });
+    });
+    
+    buttonSet.forEach(button => {
+      button.addEventListener("click", event =>{
+
+        if(event.target.classList.contains("disabled")){
+          event.target.textContent += "🫤";
+        }else{
+          event.target.classList.replace("enabled", "disabled");
+      }
+      });
+    });
+
+//     // CALLBACK HELL
+// /*
+//     function task1(callback){
+//       setTimeout(() => {
+//         console.log("Task 1 complete");
+//         callback();
+//     }, 2000);
+//     }
+//     function task2(callback){
+//       setTimeout(() => {
+//         console.log("Task 2 complete");
+//         callback();
+//     }, 1000);
+//     }
+//     function task3(callback){
+//       setTimeout(() => {
+//         console.log("Task 3 complete");
+//         callback();
+//     }, 4000);
+//     }
+//     function task4(callback){
+//       setTimeout(() => {
+//         console.log("Task 4 complete");
+//         callback();
+//       }, 3000);
+//     }
+
+//     task1(() => {
+//         task2(() => {
+//               task3(() => {
+//                   task4(() => console.log("All tasks complete"));
+//                      })
+//               })
+//     });
+//   */
+//     //Promise :: handle asynchronous code
+//     // new Promise((resolve, reject) => {asynchronous code})
+    
+//     // DO THESE CHORES IN ORDER
+
+//     // 1. WALK THE DOG
+//     // 2. CLEAN THE KITCHEN
+//     // 3. TAKE OUT THE TRASH
+
+//     function walkDog(){
+//       /*
+//       setTimeout(() => {
+//         console.log("You walk the dog");
+//         callback();
+//       }, 1500);
+//       */
+//       return new Promise((resolve, reject) => {
+
+//         setTimeout(() => {
+
+//           const dogWalked = true;
+
+//           if(dogWalked){
+//             resolve("You walk the dog");
+//           }else{
+//             reject("You did NOT walk the dog");
+//           }
+//         }, 1000);
+//       })
+//     }
+
+//     function cleanKitchen(){
+// /*
+//       return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//         resolve("You clean the kitchen");
+//       }, 2500);
+//       })
+// */
+//       // possiblility that this task might not ne performed USE :: reject
+
+//       return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+
+//           const kitchenCleaned = true;
+          
+//           if(kitchenCleaned){
+//             resolve("You clean the kitchen");
+//           }else{
+//             reject("You did NOT clean the kitchen");
+//           }
+//         }, 1500);
+//       })
+//     }
+
+//     function takeOutTrash(){
+
+//       return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+
+//           const trashTakenOut = false;
+
+//           if(trashTakenOut){
+//             resolve("You take out the trash");
+//           }else{
+//             reject("You did NOT take out the trash");
+//           }
+//         }, 500);
+//       })
+//     }
+
+//     /* CALLBACK
+//     walkDog(() => {
+//       cleanKitchen(() => {
+//         takeOutTrash(() => {
+//           console.log("You finished your chores!");
+//         });
+//       });
+//     });
+//     */
+
+//     // instead of callback we use method chaining Promises
+
+//     walkDog().then(value => {console.log(value); return cleanKitchen()})
+//              .then(value => {console.log(value); return takeOutTrash();})
+//              .then(value => {console.log(value); console.log("You finised all the choers");})
+//              .catch(error => console.error(error));
+
+//     // if any promise rejected error occur do not move to next tasks
+
+//     //Async/ Await ====================================
+//       // Async = make a function return a Promise
+//       // Await = make an async fumction wait for a promise 
+
+//       // new set of tasks
+//         // eat cake
+//         // do work
+//         // watch series
+
+//       function eatCake(){
+
+//         return new Promise((resolve, reject) => {
+//           setTimeout(() => {
+
+//             const cakeEaten = true;
+
+//             if(cakeEaten){
+//               resolve("You ate the cake");
+//             }else{
+//               reject("You did not eat the cake");
+//             }
+//           }, 4000);
+//         });
+//       }
+
+//       function doWork(){
+
+//         return new Promise((resolve, reject) => {
+//           setTimeout(() => {
+            
+//             const workDone = true;
+
+//             if(workDone){
+//               resolve("You done the work");
+//             }else{
+//               reject("You did not do the work");
+//             }
+//           }, 4500);
+//         });
+//       }
+
+//       function watchSeries(){
+
+//         return new Promise((resolve, reject) => {
+//           setTimeout(() => {
+            
+//             const seriesWatched = true;
+
+//             if(seriesWatched){
+//               resolve("You watched the series");
+//             }else{
+//               reject("You did not watch the series");
+//             }
+//           }, 5000);
+//         });
+//       }
+// /*
+//       eatCake().then(value => {console.log(value); return doWork()})
+//                .then(value => {console.log(value); return watchSeries()})
+//                .then(value => {console.log(value); console.log("You competed all the tasks")})
+//                .catch(error => console.log(error));
+// */
+// // suing asyn/ await function to arrange asynchronous code in synchronous way
+//       async function doChores(){
+
+//         try{
+//           const eatCakeResult = await eatCake();
+//           console.log(eatCakeResult);
+
+//           const doWorkResult = await doWork();
+//           console.log(doWorkResult);
+
+//           const watchSeriesResult = await watchSeries();
+//           console.log(watchSeriesResult);
+
+//           console.log("You competed all the tasks");
+//         }
+//         catch(error){
+//           console.error(error);
+//         }
+//       }
+
+//       doChores();
+
+      //==========JSON JAVASCRIPT OBJECT NOTOATION (data interchange format)==========
+      // used to exhange data between a server and a web application
+      // JSON files {key:value} OR [value1, value2, value3]; object or arrray of objects
+
+      // JSON.stringify() = converts na JS object to a JSON string
+      // Json.parse = converts a JSON string to  a JS object
+
+      // const names = ["Shinchan", "Nobita", "Doremon", "Oggy"];
+
+      // const jsonString1 = JSON.stringify(names);
+      // console.log(names); //array
+      // console.log(jsonString1); //string
+      // console.log("\n");
+
+      // const person = {
+      //                 "name": "Shinchan",
+      //                 "phone-no": 123,
+      //                 "color": true,
+      //                 "hobbies": ["singing", "walking dog"]
+      //               }
+
+      // const jsonString2 = JSON.stringify(person);
+      // console.log(person); //object
+      // console.log(jsonString2); //string
+      // console.log("\n");
+
+      // const people = [{
+      //                   "name": "Shinchan",
+      //                   "phone-no": 123,
+      //                   "color": true
+      //                 },
+      //                 {
+      //                   "name": "Nobita",
+      //                   "phone-no": 345,
+      //                   "color": true
+      //                 },
+      //                 {"name": "Doremon",
+      //                   "phone-no": 234,
+      //                   "color": false
+      //                 },
+      //                 {
+      //                   "name": "Oggy",
+      //                   "phone-no": 456,
+      //                   "color": true
+      //                 }]
+
+      // const jsonString3 = JSON.stringify(people);
+      // console.log(people); //array of object
+      // console.log(jsonString3); //string
+      // console.log("\n");
+
+      //===========JSON format :: all the data is string====================
+
+      // const JSONnames = `["Shinchan", "Nobita", "Doremon", "Oggy"]`;
+
+      // const JSONperson = `{"name": "Shinchan", "phone-no": 123, "color": true, "hobbies": ["singing", "walking dog"]}`;
+
+      // const JSONpeople = `[{"name": "Shinchan", "phone-no": 123, "color": true}, {"name": "Nobita", "phone-no": 345, "color": true}, {"name": "Doremon", "phone-no": 234, "color": false}, {"name": "Oggy", "phone-no": 456, "color": true}]`;
+
+      // const parseDataNames = JSON.parse(JSONnames);
+      // const parseDataPerson = JSON.parse(JSONperson)
+      // const parseDataPeople = JSON.parse(JSONpeople)
+
+      // console.log(JSONnames); // array string
+      // console.log(parseDataNames); // js array
+      // console.log("\n");
+
+      // console.log(JSONperson); //object string
+      // console.log(parseDataPerson); // js object
+      // console.log("\n");
+
+      // console.log(JSONpeople); // array of object string
+      // console.log(parseDataPeople); //  js array of object
+      // console.log("\n");
+
+      //=============fetch() JSON file=============
+      fetch("person.json")
+           .then(response => response.json()) // response.json is also a promise
+           .then(value => console.log(value));
+
+      fetch("people.json")
+           .then(response => response.json()) // response.json is also a promise
+           .then(values => values.forEach(value => console.log(value.name)))
+           .catch(error => console.error(error));
+
+   /*
+      // mathUtil.js file
+
+      export const PI = 3.14;
+
+      export function getCircumference(radius){
+        return 2* PI * radius;
+      }
+
+      export function getArea(radius){
+        return PI * radius * radius;
+      }
+
+      export function getVolumn(radius){
+        return 4 * PI * radius * radius
+      }
+
+  */
+
+   /*
+      // names.json file
+
+      ["Shinchan", "Nobita", "Doremon", "Oggy"]
+  */
+
+   /*
+      // people.json file
+
+      [{
+        "name": "Shinchan",
+        "phone-no": 123,
+        "color": true
+      },
+      {
+        "name": "Nobita",
+        "phone-no": 345,
+        "color": true
+      },
+      {"name": "Doremon",
+        "phone-no": 234,
+        "color": false
+      },
+      {
+        "name": "Oggy",
+        "phone-no": 456,
+        "color": true
+      }]
+  */
+
+   /*
+      // person.json file
+
+      {
+        "name": "Shinchan",
+        "phone-no": 123,
+        "color": true,
+        "hobbies": ["singing", "walking dog"]
+      }
+  */
+
+  // FETCH function used for making HTTP requests to fetch resources
+  // JSON style data, images, files
+  // used for interacting with APIs to retrieve and send data asynchronously over the web
+    // fetch(url, {options});
+
+
+
+  </script>
+</body>
+</html>
